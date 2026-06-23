@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 360" width="1240" height="360" role="img" aria-label="Vista dall'alto locomotiva TRAXX E494">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3340"/>
+      <stop offset="0.5" stop-color="#222a35"/>
+      <stop offset="1" stop-color="#1b212a"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#2c3543" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- track centre line -->
+  <line x1="20" y1="180" x2="1220" y2="180" stroke="#39445400" />
+
+  <!-- carbody -->
+  <g>
+    <rect x="40" y="60" width="1160" height="240" rx="46" fill="url(#body)" stroke="#4a5666" stroke-width="2"/>
+    <rect x="40" y="60" width="1160" height="240" rx="46" fill="url(#grid)" opacity="0.5"/>
+
+    <!-- cab 1 (left) -->
+    <path d="M40 106 q0-46 60-46 h80 v240 h-80 q-60 0 -60-46 Z" fill="#28313d" stroke="#4a5666" stroke-width="1.5"/>
+    <text x="92" y="186" fill="#7d8aa0" font-family="ui-monospace,monospace" font-size="15" text-anchor="middle">CAB 1</text>
+    <!-- windscreen 1 -->
+    <path d="M52 120 q14-30 48-30 v40 h-48 Z" fill="#1c2430" stroke="#566375" stroke-width="1"/>
+    <path d="M52 240 q14 30 48 30 v-40 h-48 Z" fill="#1c2430" stroke="#566375" stroke-width="1"/>
+
+    <!-- cab 2 (right) -->
+    <path d="M1200 106 q0-46 -60-46 h-80 v240 h80 q60 0 60-46 Z" fill="#28313d" stroke="#4a5666" stroke-width="1.5"/>
+    <text x="1148" y="186" fill="#7d8aa0" font-family="ui-monospace,monospace" font-size="15" text-anchor="middle">CAB 2</text>
+    <path d="M1188 120 q-14-30 -48-30 v40 h48 Z" fill="#1c2430" stroke="#566375" stroke-width="1"/>
+    <path d="M1188 240 q-14 30 -48 30 v-40 h48 Z" fill="#1c2430" stroke="#566375" stroke-width="1"/>
+
+    <!-- roof equipment area -->
+    <rect x="200" y="92" width="840" height="176" rx="10" fill="#222a34" stroke="#3c4756" stroke-width="1"/>
+
+    <!-- pantograph 1 -->
+    <g stroke="#6f7d92" stroke-width="2" fill="none">
+      <rect x="300" y="120" width="120" height="120" rx="6" fill="#1f2733"/>
+      <line x1="360" y1="124" x2="360" y2="236"/>
+      <line x1="318" y1="150" x2="402" y2="150"/>
+      <line x1="318" y1="210" x2="402" y2="210"/>
+      <path d="M324 180 L360 150 L396 180 L360 210 Z" stroke="#8c9ab0"/>
+    </g>
+    <text x="360" y="256" fill="#5f6b7e" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle">PANTO 1</text>
+
+    <!-- pantograph 2 -->
+    <g stroke="#6f7d92" stroke-width="2" fill="none">
+      <rect x="820" y="120" width="120" height="120" rx="6" fill="#1f2733"/>
+      <line x1="880" y1="124" x2="880" y2="236"/>
+      <line x1="838" y1="150" x2="922" y2="150"/>
+      <line x1="838" y1="210" x2="922" y2="210"/>
+      <path d="M844 180 L880 150 L916 180 L880 210 Z" stroke="#8c9ab0"/>
+    </g>
+    <text x="880" y="256" fill="#5f6b7e" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle">PANTO 2</text>
+
+    <!-- central equipment / fans -->
+    <circle cx="565" cy="148" r="26" fill="#1f2733" stroke="#3c4756" stroke-width="1.5"/>
+    <circle cx="675" cy="148" r="26" fill="#1f2733" stroke="#3c4756" stroke-width="1.5"/>
+    <circle cx="565" cy="212" r="26" fill="#1f2733" stroke="#3c4756" stroke-width="1.5"/>
+    <circle cx="675" cy="212" r="26" fill="#1f2733" stroke="#3c4756" stroke-width="1.5"/>
+    <rect x="600" y="130" width="40" height="100" rx="4" fill="#1c2430" stroke="#3c4756" stroke-width="1"/>
+
+    <!-- bogie markers -->
+    <rect x="250" y="286" width="170" height="22" rx="6" fill="#161c25" stroke="#39434f" stroke-width="1"/>
+    <rect x="820" y="286" width="170" height="22" rx="6" fill="#161c25" stroke="#39434f" stroke-width="1"/>
+    <rect x="250" y="52" width="170" height="22" rx="6" fill="#161c25" stroke="#39434f" stroke-width="1"/>
+    <rect x="820" y="52" width="170" height="22" rx="6" fill="#161c25" stroke="#39434f" stroke-width="1"/>
+  </g>
+
+  <text x="620" y="338" fill="#46505f" font-family="ui-monospace,monospace" font-size="13" letter-spacing="3" text-anchor="middle">TRAXX E494 — VISTA DALL'ALTO (schema sostituibile con Loco.png)</text>
+</svg>

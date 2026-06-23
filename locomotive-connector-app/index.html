@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> E494 · Gestione Connettori Elettroemulatore</title>
+  <meta name="description" content="Tool ingegneristico per la costruzione e la disposizione dei connettori dell'elettroemulatore per locomotiva TRAXX E494." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1620'/%3E%3Cpath d='M7 22h18M9 22V12h14v10M13 12V9h6v3' stroke='%23ff8c3b' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+</head>
+<body data-theme="dark">
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="7" fill="#13202e"/><path d="M6 23h20M8 23V11h16v12M13 11V7h6v4" stroke="#ff8c3b" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="brand__text">
+        <strong>E494 · Connettori</strong>
+        <span>Elettroemulatore — battitura isolamento &amp; rigidità</span>
+      </div>
+    </div>
+
+    <nav class="tabs" id="tabs" role="tablist">
+      <button class="tab is-active" data-view="dashboard" role="tab">Cruscotto</button>
+      <button class="tab" data-view="layout" role="tab">Disposizione</button>
+      <button class="tab" data-view="build" role="tab">Costruzione</button>
+      <button class="tab" data-view="tests" role="tab">Collaudi</button>
+    </nav>
+
+    <div class="topbar__actions">
+      <div class="search">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2"/></svg>
+        <input id="globalSearch" type="search" placeholder="Cerca connettore, sigla, zona…" autocomplete="off" />
+      </div>
+      <button class="icon-btn" id="themeToggle" title="Tema chiaro/scuro" aria-label="Cambia tema">◑</button>
+      <div class="menu">
+        <button class="btn btn--ghost" id="dataMenuBtn">Dati ▾</button>
+        <div class="menu__panel" id="dataMenu" hidden>
+          <button data-action="import-json">Importa Connectors.json…</button>
+          <button data-action="import-image">Carica Loco.png…</button>
+          <button data-action="export-project">Esporta progetto (.json)</button>
+          <button data-action="import-project">Importa progetto (.json)</button>
+          <button data-action="export-csv">Esporta CSV collaudi</button>
+          <hr/>
+          <button data-action="reset" class="danger">Ripristina dati di esempio</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- ============ DASHBOARD ============ -->
+    <section class="view is-active" data-view="dashboard">
+      <div class="dash-grid">
+        <div class="kpi" data-kpi="total"><span class="kpi__val">0</span><span class="kpi__lbl">Connettori totali</span></div>
+        <div class="kpi" data-kpi="built"><span class="kpi__val">0</span><span class="kpi__lbl">Costruiti</span><div class="kpi__bar"><i></i></div></div>
+        <div class="kpi" data-kpi="placed"><span class="kpi__val">0</span><span class="kpi__lbl">Posizionati sul mezzo</span><div class="kpi__bar"><i></i></div></div>
+        <div class="kpi" data-kpi="tested"><span class="kpi__val">0</span><span class="kpi__lbl">Collaudati (ISO+RIG)</span><div class="kpi__bar"><i></i></div></div>
+      </div>
+
+      <div class="dash-columns">
+        <div class="panel">
+          <div class="panel__head"><h2>Avanzamento per zona</h2></div>
+          <div class="panel__body" id="zoneProgress"></div>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><h2>Esiti collaudo</h2></div>
+          <div class="panel__body">
+            <div class="donut-wrap">
+              <svg id="testDonut" viewBox="0 0 160 160" width="160" height="160"></svg>
+              <ul class="legend" id="testLegend"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h2>Da fare adesso</h2><span class="muted">prossimi connettori nel flusso di lavoro</span></div>
+        <div class="panel__body" id="todoList"></div>
+      </div>
+    </section>
+
+    <!-- ============ LAYOUT / DISPOSIZIONE ============ -->
+    <section class="view" data-view="layout">
+      <div class="layout-toolbar">
+        <div class="seg" id="layoutColorBy">
+          <span class="seg__lbl">Colora per:</span>
+          <button class="seg__btn is-active" data-colorby="status">Stato</button>
+          <button class="seg__btn" data-colorby="zone">Zona</button>
+          <button class="seg__btn" data-colorby="test">Collaudo</button>
+        </div>
+        <div class="layout-toolbar__right">
+          <label class="chk"><input type="checkbox" id="showLabels" checked /> Etichette</label>
+          <button class="btn btn--ghost" id="autoArrange">Auto-disposizione</button>
+          <span class="hint" id="placedHint">0 / 0 posizionati</span>
+        </div>
+      </div>
+      <div class="layout-body">
+        <div class="stage-wrap">
+          <div class="stage" id="stage">
+            <img id="locoImg" src="assets/loco-schematic.svg" alt="Vista dall'alto locomotiva" draggable="false" />
+            <div class="pins" id="pins"></div>
+          </div>
+          <p class="stage-help">Trascina i pin per posizionare ogni connettore dove l'operatore lo collega/ripone. La disposizione è salvata automaticamente.</p>
+        </div>
+        <aside class="tray">
+          <div class="tray__head">
+            <strong>Da posizionare</strong>
+            <span class="badge" id="trayCount">0</span>
+          </div>
+          <div class="tray__list" id="tray"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ BUILD / COSTRUZIONE ============ -->
+    <section class="view" data-view="build">
+      <div class="board" id="board"></div>
+    </section>
+
+    <!-- ============ TESTS / COLLAUDI ============ -->
+    <section class="view" data-view="tests">
+      <div class="tests-toolbar">
+        <div class="seg" id="testFilter">
+          <button class="seg__btn is-active" data-filter="all">Tutti</button>
+          <button class="seg__btn" data-filter="todo">Da collaudare</button>
+          <button class="seg__btn" data-filter="pass">Superati</button>
+          <button class="seg__btn" data-filter="fail">Non superati</button>
+        </div>
+        <div class="thresholds">
+          <label>Soglia isolamento ≥ <input type="number" id="thrIso" value="100" step="1" /> MΩ</label>
+          <label>Rigidità ≥ <input type="number" id="thrRig" value="2.5" step="0.1" /> kV</label>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="grid" id="testTable">
+          <thead>
+            <tr>
+              <th>Sigla</th><th>Posizione</th><th>Zona</th>
+              <th>Isolamento (MΩ)</th><th>Rigidità (kV)</th>
+              <th>Esito</th><th>Data</th><th>Note</th>
+            </tr>
+          </thead>
+          <tbody id="testTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ DETAIL DRAWER ============ -->
+  <div class="drawer-scrim" id="drawerScrim" hidden></div>
+  <aside class="drawer" id="drawer" hidden aria-hidden="true">
+    <div class="drawer__head">
+      <div>
+        <span class="drawer__sig" id="dSig">—</span>
+        <span class="drawer__loc" id="dLoc">—</span>
+      </div>
+      <button class="icon-btn" id="drawerClose" aria-label="Chiudi">✕</button>
+    </div>
+    <div class="drawer__body" id="drawerBody"></div>
+  </aside>
+
+  <input type="file" id="fileInput" hidden />
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
